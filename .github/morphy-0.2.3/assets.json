@@ -1,0 +1,82 @@
+{
+	"release": 468532835,
+	"at": "2026-12-04T06:00:25.365Z",
+	"assets": {
+		"Morphy-0.2.3-amd64.deb": {
+			"size": 255813148,
+			"digest": "sha256:52bd5a5686dae3098872a64bde6dff352d02449fbdf7355d1c77440d54ffda64"
+		},
+		"Morphy-0.2.3-arm64-mac.zip": {
+			"size": 307876548,
+			"digest": "sha256:0018e5889d457be6c3016cae68e8e6f4ea370700fdbd7c3d7867819f97a51db5"
+		},
+		"Morphy-0.2.3-arm64-mac.zip.blockmap": {
+			"size": 319800,
+			"digest": "sha256:33bb67fac9f0c6a3203d50f490535eab1c4ad69c9a55bbe05c7273b0bbb6f7be"
+		},
+		"Morphy-0.2.3-arm64.dmg": {
+			"size": 308325545,
+			"digest": "sha256:f53a6f7f46353c92cc6bbf3310717090e4c604ba48b021327155384c5478867b"
+		},
+		"Morphy-0.2.3-x64-mac.zip": {
+			"size": 320247134,
+			"digest": "sha256:190cf7fda47f2c96f62b21d279532465ae2e0ed8ade020ac9ba03e84f845cb62"
+		},
+		"Morphy-0.2.3-x64-mac.zip.blockmap": {
+			"size": 333528,
+			"digest": "sha256:15be0e43c995d5b5fe9656952d694e66f9f7121f6e18505676c4fb1e9af1dee5"
+		},
+		"Morphy-0.2.3-x64.dmg": {
+			"size": 320583069,
+			"digest": "sha256:b68a86b7ab5a6de53e152210f41503393962f9c7dbba9ae41f2b7b30b42e8a00"
+		},
+		"Morphy-0.2.3-x86_64.AppImage": {
+			"size": 318338238,
+			"digest": "sha256:bedfba4672f82f3a0cefbce24cca56c34f851df4218a1411425e18ee42263150"
+		},
+		"Morphy-Setup-0.2.3.exe": {
+			"size": 256973408,
+			"digest": "sha256:7e96109dc38ab505716237a42552296ebcba60b551bc860b3df58a147767c43b"
+		},
+		"Morphy-Setup-0.2.3.exe.blockmap": {
+			"size": 270069,
+			"digest": "sha256:a3006545b96023a104a5b345672c85ff34c664bd68a38913370b446a1fb4d311"
+		},
+		"Morphy-Setup.exe": {
+			"size": 256973408,
+			"digest": "sha256:7e96109dc38ab505716237a42552296ebcba60b551bc860b3df58a147767c43b"
+		},
+		"Morphy-linux-amd64.deb": {
+			"size": 255813148,
+			"digest": "sha256:52bd5a5686dae3098872a64bde6dff352d02449fbdf7355d1c77440d54ffda64"
+		},
+		"Morphy-linux-x86_64.AppImage": {
+			"size": 318338238,
+			"digest": "sha256:bedfba4672f82f3a0cefbce24cca56c34f851df4218a1411425e18ee42263150"
+		},
+		"Morphy-mac-arm64.dmg": {
+			"size": 308325545,
+			"digest": "sha256:f53a6f7f46353c92cc6bbf3310717090e4c604ba48b021327155384c5478867b"
+		},
+		"Morphy-mac-x64.dmg": {
+			"size": 320583069,
+			"digest": "sha256:b68a86b7ab5a6de53e152210f41503393962f9c7dbba9ae41f2b7b30b42e8a00"
+		},
+		"SHA256SUMS.txt": {
+			"size": 1072,
+			"digest": "sha256:42bb5a85601378693d22a419e43bfb848abb09047f2834795f77a65e84ab7bfe"
+		},
+		"latest-linux.yml": {
+			"size": 531,
+			"digest": "sha256:af68904e75630b6e05e4f88e9dc8a45f24bffe064313399e52d42031ca844a0a"
+		},
+		"latest-mac.yml": {
+			"size": 835,
+			"digest": "sha256:62464fb78f1d62cb48c2c0196629d5cab80602ab8c88824c62028bbc08e75a95"
+		},
+		"latest.yml": {
+			"size": 341,
+			"digest": "sha256:e92754a6d5d69da70424792409c211e7d71502d247d153014f2bc550db30d945"
+		}
+	}
+}
