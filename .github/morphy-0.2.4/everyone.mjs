@@ -8,8 +8,9 @@
 //      /releases/latest is v0.2.4 and its public latest.yml says 0.2.4.
 //   C  only when A holds: the release post in Discord's #releases (discord.json, the bot's embed), after the 0.2.4 docs are
 //      live (morphy-site main past SITE_ARMED, Vercel's success on GitHub; 25 minutes at most, then posted anyway: /releases
-//      lists v0.2.4 since the early list). Posts once: a bot post in the channel's newest 50 that says "Morphy 0.2.4 is out"
-//      is taken as done. Read back.
+//      lists v0.2.4 since the early list). This repo's token can't read morphy-site (private): then the post waits a fixed
+//      DOCS_WAIT_MIN after v0.2.4 is made Latest, the docs' time. Posts once: a bot post in the channel's newest 50 that says
+//      "Morphy 0.2.4 is out" is taken as done. Read back.
 //   Then one line to Casper (a DM from the bot), and the workflow switched off.
 // A failed run DMs Casper only if no earlier run of this workflow failed (the next runs try again every 10 minutes, quietly).
 // DRY=true: every check and read, nothing changed, nothing posted, no DM (the bot's sign-in and both channels are checked).
@@ -20,6 +21,7 @@ const REPO = 'casperaap/morphy-releases-', SITE = 'casperaap/morphy-site';
 const VERSION = '0.2.4', TAG = `v${VERSION}`, BEFORE = 'v0.2.3', MAC_FLOOR = '22.0.0';
 const DAY = '2026-12-08', FROM_HOUR = 14; // UTC
 const SITE_ARMED = '2746e4b3d6d7352ba33ee25362b688269dfc4e1a'; // the docs workflow's own commit on morphy-site main (set when armed)
+const DOCS_WAIT_MIN = 16; // when morphy-site can't be read from here (it can't: a private repo): the post waits this long after Latest
 const RELEASES_CHANNEL = '1556022919421886565';
 const DRY = process.env.DRY === 'true';
 const SCHEDULED = process.env.EVENT === 'schedule';
@@ -159,12 +161,23 @@ try {
 	else if (DRY) {
 		let docs = null;
 		try { docs = /^[0-9a-f]{40}$/.test(SITE_ARMED) ? await siteDocs() : null; } catch (x) { docs = { error: x.message }; }
-		say(`dry: the bot (${me.username}) reads #releases; the docs now: ${JSON.stringify(docs)}; would post ${embed.description.length} characters:\n${embed.title}\n${embed.description}\n[footer] ${embed.footer.text}`);
+		say(`dry: the bot (${me.username}) reads #releases; the docs now: ${JSON.stringify(docs)}${docs?.error ? ` (on the day: posted ${DOCS_WAIT_MIN} minutes after v0.2.4 is made Latest)` : ''}; would post ${embed.description.length} characters:\n${embed.title}\n${embed.description}\n[footer] ${embed.footer.text}`);
 		result.discord = 'dry: would post in #releases';
 	} else {
-		let docs = await siteDocs();
-		for (let i = 0; !docs.live && i < 50; i++) { if (i % 4 === 0) say(`waiting for the docs: ${JSON.stringify(docs)}`); await sleep(30000); docs = await siteDocs(); }
-		say(docs.live ? `the docs are live (${docs.sha})` : `the docs aren't live after 25 minutes (${JSON.stringify(docs)}): posting anyway (/releases lists ${TAG})`);
+		let docs;
+		try { docs = await siteDocs(); } catch (x) { docs = { error: x.message }; }
+		if (docs.error) {
+			// This repo's token can't read morphy-site (a private repo: 404, seen in the dry run of 7 Dec): a fixed wait instead, the
+			// time the docs workflow, or the PC's backup when that is late or out of minutes, takes to put the docs live (the
+			// backup's 12 minutes after v0.2.4 is Latest, then Vercel's ~2). A run that finds v0.2.4 Latest already posts now.
+			const wait = wasLatest ? 0 : DOCS_WAIT_MIN * 60000;
+			say(`the site can't be read from here (${String(docs.error).slice(0, 60)}): ${wait ? `posting in ${DOCS_WAIT_MIN} minutes, when the docs are live` : `${TAG} was Latest before this run: posting now`}`);
+			await sleep(wait);
+			docs = { live: false, waited: true };
+		} else {
+			for (let i = 0; !docs.live && i < 50; i++) { if (i % 4 === 0) say(`waiting for the docs: ${JSON.stringify(docs)}`); await sleep(30000); try { docs = await siteDocs(); } catch {} }
+			say(docs.live ? `the docs are live (${docs.sha})` : `the docs aren't live after 25 minutes (${JSON.stringify(docs)}): posting anyway (/releases lists ${TAG})`);
+		}
 		const again = (await discord('GET', `/channels/${RELEASES_CHANNEL}/messages?limit=50`)).find((m) => m.author?.id === me.id && said(m).includes(`Morphy ${VERSION} is out`));
 		if (again) { say(`the post is there already (${again.id})`); result.discord = 'Discord post was there already'; }
 		else {
@@ -173,7 +186,7 @@ try {
 			const same = back.embeds?.[0]?.title === embed.title && back.embeds?.[0]?.description === embed.description;
 			say(`posted ${posted.id}; read back: the same text ${same}`);
 			if (!same) throw new Error(`posted (${posted.id}) but it doesn't read back as sent`);
-			result.discord = `posted in #releases${docs.live ? ', after the docs went live' : ' (the docs not live yet)'}`;
+			result.discord = `posted in #releases${docs.live ? ', after the docs went live' : docs.waited ? `, ${DOCS_WAIT_MIN} minutes after v0.2.4 was made Latest (the docs' time)` : ' (the docs not live yet)'}`;
 		}
 	}
 } catch (x) {
