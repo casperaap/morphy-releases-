@@ -1,0 +1,44 @@
+# Morphy 0.2.4 to everyone at 15:00 Brussels on Tuesday 8 Dec 2026 (14:00 UTC), with the computer that built it switched off
+# (the 0.2.4 release chat, Casper's go). One time: a scheduled run acts only on 8 Dec 2026 from 14:00 UTC (the script's date
+# guard). GitHub's schedule is late or silent on this repo (0.2.2's fired 7.5 hours late; 0.2.3's never fired and was run by
+# hand), so it tries every 10 minutes from 14:03 to 23:53 UTC; the first run that finishes switches this workflow off, and a
+# run that finds the work done does nothing. The PC's task "Morphy 0.2.4 everyone backup" dispatches it at 15:05 Brussels if
+# no run has started. What it does: .github/morphy-0.2.4/everyone.mjs (checks, v0.2.4 Latest, the post in Discord's
+# #releases once the docs are live, one DM to Casper). The site's docs go by casperaap/morphy-site's own workflow, which waits
+# for v0.2.4 to be Latest.
+# By hand: Actions → "Morphy 0.2.4 to everyone" → Run workflow (dry is ticked: every check, nothing changed).
+# To stop it: Actions → this workflow → ⋯ → Disable workflow.
+name: Morphy 0.2.4 to everyone
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 14-23 8 12 *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run: every check and read, nothing changed, nothing posted, no DM'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: morphy-0.2.4-everyone
+  cancel-in-progress: false
+jobs:
+  everyone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Morphy 0.2.4 to everyone, then the post in #releases
+        run: node .github/morphy-0.2.4/everyone.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_DM_USER: ${{ secrets.DISCORD_DM_USER }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && 'true' || 'false' }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          WORKFLOW: morphy-0.2.4-everyone.yml
