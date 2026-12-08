@@ -1,0 +1,12 @@
+version: 0.2.5
+files:
+  - url: Morphy-0.2.5-x86_64.AppImage
+    sha512: 9C8alRM0B4a5kXUFnrKXsEZxrCvKZ6naWEm5beNEtQ1zoP98K0Tykup5YpAsBrXPKomROq6OD2qjzCF5xJogwA==
+    size: 318481848
+    blockMapSize: 333260
+  - url: Morphy-0.2.5-amd64.deb
+    sha512: UPN0v/1tDOxWB1dMVelbZoa3HOLmcYYql9hYZsO/N8daEJjwJnoBFoTy0P64m8AAvNL0FlrKSvZZBwLdN+v2jg==
+    size: 255944936
+path: Morphy-0.2.5-x86_64.AppImage
+sha512: 9C8alRM0B4a5kXUFnrKXsEZxrCvKZ6naWEm5beNEtQ1zoP98K0Tykup5YpAsBrXPKomROq6OD2qjzCF5xJogwA==
+releaseDate: '2026-12-08T02:02:57.085Z'

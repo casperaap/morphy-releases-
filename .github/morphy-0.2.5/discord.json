@@ -1,0 +1,31 @@
+{
+	"title": "📦 Morphy 0.2.5 is out 🎉",
+	"url": "https://www.appmorphy.com/",
+	"color": 3426032,
+	"description": [
+		"Flows 2: every card in a flow can be a step now, not only chats, and every arrow is a rule you can read and change. Also an Inbox behind your menu, skills from anywhere and steadier Antigravity chats. Thank you for every report!",
+		"",
+		"**New**",
+		"• **Flows 2** (Pro): a note, an HTML card, a sketch, a web page and a terminal take what comes in and pass it on (thanks, Aziz).",
+		"• **Arrows are rules** (Pro): **The first to come**, **When some have come**, **Gather for a while**, **Pause first**, and **Rule…** to read and edit one in plain words. Every arrow says why it went, waited or held, and the flow's conductor writes the rules when you tell it what should happen.",
+		"• **The Inbox:** news from Morphy in a card tucked behind your menu (your name at the bottom of the sidebar).",
+		"• **Skills from anywhere:** **Settings → Skills** uses a folder of skills where it is, or the ones your other AIs already have (thanks, Aarjav and Astrolum9).",
+		"• **Zoom a tile's words in a focus** with **Ctrl+=** and **Ctrl+-** (thanks, Aziz).",
+		"• The first start says what each AI needs, and an empty chat says when its AI isn't connected yet.",
+		"",
+		"**Good to know**",
+		"• A flow has no limits unless you set one: ask its conductor. A loop of cards alone, with no chat in it, stops by itself.",
+		"• Terminal cards behave as normal terminals: a **Start command…** is typed in at the prompt, and you press **Enter**.",
+		"• Every chat has **Provider ›**, Morphy's chats too, and **Morphy runs on** is gone from Settings.",
+		"",
+		"**Fixed**",
+		"• Two permission requests at once both wait, each with its own card (thanks, Demi).",
+		"• Antigravity: no more endless \"reconnecting\" (thanks, Astrolum9), its usage in two numbers (thanks, Ghastly) and a fresh model list at every start (thanks, chilick).",
+		"• Claude no longer shows Connected and then fails the first message, and Pro shows as soon as you've paid.",
+		"• **Settings → Skills → Import…** and **Use this instead** work again (thanks, Aarjav and xBluu), and a failed Cockpit tile stays failed (thanks, Aziz).",
+		"",
+		"Already on Morphy? It updates by itself within a few hours: **Restart now** in **Settings → General**, or it installs the next time you quit.",
+		"New here? [appmorphy.com](https://www.appmorphy.com) · Full notes: [appmorphy.com/releases](https://www.appmorphy.com/releases#v0.2.5)"
+	],
+	"footer": { "text": "Windows, macOS & Linux · updates install automatically" }
+}
