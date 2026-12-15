@@ -1,0 +1,18 @@
+version: 0.2.6
+files:
+  - url: Morphy-0.2.6-x64-mac.zip
+    sha512: atAeqbjDZb+q2VWWJcLS+61USojXs/fdgHhTngYt5WUE9JjlMhF1lcMVLkYQMfHEOQakSi+9uLROUzOZ+dTA+Q==
+    size: 320544631
+  - url: Morphy-0.2.6-arm64-mac.zip
+    sha512: +hpHzWxBiOQI8Ts1dojC44hR7lHPlGbyy/ntNgQiH7M9ToMS0SXKma/QNJHjBQj/vQOqWR3jlkWEBvuwQFcCYQ==
+    size: 308174287
+  - url: Morphy-0.2.6-x64.dmg
+    sha512: WWigbz4pUNzKmIMXHVXy8+MZzm0WvPp0W/mBxWnj9+enwKjOOQ8ZKtscEsfzllF9Op4/9tk3e6HaBdIGiaNQ5g==
+    size: 320893619
+  - url: Morphy-0.2.6-arm64.dmg
+    sha512: tLsKf0z7hU8/ODSArOcSyhkVaR1zJrEjW6o45o3G6oMQb51qzAErxC4EDIE/95E6E7kx8SS7Mathwi5JC5esUQ==
+    size: 308663437
+path: Morphy-0.2.6-x64-mac.zip
+sha512: atAeqbjDZb+q2VWWJcLS+61USojXs/fdgHhTngYt5WUE9JjlMhF1lcMVLkYQMfHEOQakSi+9uLROUzOZ+dTA+Q==
+releaseDate: '2026-12-14T20:26:12.792Z'
+minimumSystemVersion: 22.0.0

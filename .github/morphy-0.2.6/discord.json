@@ -1,0 +1,34 @@
+{
+	"title": "📦 Morphy 0.2.6 is out 🎉",
+	"url": "https://www.appmorphy.com/",
+	"color": 3426032,
+	"description": [
+		"Instructions every chat follows, custom tabs that Morphy builds for you, the cockpit as a tab pinned first and a Christmas Morphy. Thank you for every report!",
+		"",
+		"🎄 **Holiday offer:** 15% off Pro for life, $11.90/mo or $119/yr, code **HOLIDAYS15**, until 31 Dec. It's already filled in at checkout.",
+		"",
+		"**New**",
+		"• **Instructions for every chat:** **Settings → General → Chats → Add**, and every chat follows them, on any AI, in every project, Morphy's own chat too (thanks, Aarjav).",
+		"• **Custom tabs** (Pro): say what a tab should show (your numbers, a board, a page of links) and Morphy builds it. **New custom tab** is in a folder's **New**.",
+		"• **The Morphy cockpit is a tab pinned first** (Pro), built like custom tabs, so you can ask Morphy to change it.",
+		"• **A Christmas Morphy** in a Santa hat, with snowflakes when a turn is done: **Settings → Appearance → Morphy → Style → Christmas**.",
+		"• **Framer** and **Hostinger** in **Settings → Connections**, and subagents for custom provider chats (thanks, Aarjav).",
+		"• Antigravity names its Google account in **Settings → Providers**, with **Sign out**, and **Ctrl+K → Show me around** works from any tab.",
+		"",
+		"**Good to know**",
+		"• Making new web pages and sketches is part of Pro. The ones you have open and change on any plan, and the dock's browser stays free.",
+		"• Content skills left the app. Their formats stay on [appmorphy.com](https://www.appmorphy.com), and the skills already in your folder are yours.",
+		"• A focus's views are under **View ›** in its **⋯** menu.",
+		"",
+		"**Fixed**",
+		"• Shared skills (`~/.agents/skills`) show in **/** in every chat, on every AI (thanks, Aarjav).",
+		"• **Settings → Providers** shows every AI at once, and Settings' window drags by its whole top.",
+		"• A flow's fresh runs keep a chat's standing instructions (thanks, Demi), a chat moved to another AI shows its own models at once (thanks, Pasha), and a renamed note opens again (thanks, Tyrone).",
+		"",
+		"Already on Morphy? It updates by itself within a few hours: **Restart now** in **Settings → General**, or it installs the next time you quit.",
+		"New here? [appmorphy.com](https://www.appmorphy.com) · Full notes: [appmorphy.com/releases](https://www.appmorphy.com/releases#v0.2.6)"
+	],
+	"footer": {
+		"text": "Windows, macOS & Linux · updates install automatically"
+	}
+}

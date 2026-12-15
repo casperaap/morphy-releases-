@@ -1,0 +1,47 @@
+# Morphy 0.2.6 to the early list at 15:00 Brussels on Tuesday 15 Dec 2026 (14:00 UTC), the backup of the PC's task (Casper's
+# plan, through the 0.2.6 release chat). v0.2.6 is Latest since the night with stagingPercentage 0 in its three latest*.yml
+# (new downloads get it, no installed Morphy updates). An early account's Morphy reads beta.yml / beta-mac.yml / beta-linux.yml
+# of the newest version first: this puts the three latest*.yml as built up under those names, so the early list updates and
+# everyone else stays held. The PC's task "Morphy 0.2.6 early 15h00" does it at 15:00 Brussels and switches this workflow off
+# first; this runs only if the PC didn't (off, asleep, failed: a failed PC run switches it back on). One time: a scheduled run
+# acts only on 15 Dec 2026 from 14:00 UTC (the script's date guard); it tries every 10 minutes from 14:23 to 17:53 UTC (GitHub's
+# schedule is late or silent on this repo), the first run that finishes switches this workflow off, and a run that finds the
+# work done does nothing. What it does: .github/morphy-0.2.6/step.mjs with PHASE=early (checks, the three beta files, one DM).
+# By hand: Actions → "Morphy 0.2.6 to the early list" → Run workflow (dry is ticked: every check, nothing changed).
+# To stop it: Actions → this workflow → ⋯ → Disable workflow.
+name: Morphy 0.2.6 to the early list
+on:
+  schedule:
+    - cron: '23,33,43,53 14 15 12 *'
+    - cron: '3,13,23,33,43,53 15-17 15 12 *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run: every check and read, nothing changed, no DM'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: morphy-0.2.6-early
+  cancel-in-progress: false
+jobs:
+  early:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Morphy 0.2.6 to the early list (beta.yml, beta-mac.yml, beta-linux.yml as built)
+        run: node .github/morphy-0.2.6/step.mjs
+        env:
+          PHASE: early
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_DM_USER: ${{ secrets.DISCORD_DM_USER }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && 'true' || 'false' }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          WORKFLOW: morphy-0.2.6-early.yml

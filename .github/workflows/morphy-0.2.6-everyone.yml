@@ -1,0 +1,48 @@
+# Morphy 0.2.6 to everyone at 19:00 Brussels on Tuesday 15 Dec 2026 (18:00 UTC), the backup of the PC's task (Casper's plan,
+# through the 0.2.6 release chat). v0.2.6 is Latest since the night with stagingPercentage 0 in its three latest*.yml (new
+# downloads get it, no installed Morphy updates): this puts the three files back as built, so every Morphy updates, then posts
+# in Discord's #releases once (a "Morphy 0.2.6 is out" post already there, the PC's included, counts as done). The PC's task
+# "Morphy 0.2.6 everyone 19h00" does it at 19:00 Brussels (and merges the release into core/vault, which only the PC can) and
+# switches this workflow off first; this runs only if the PC didn't (off, asleep, failed: a failed PC run switches it back on).
+# One time: a scheduled run acts only on 15 Dec 2026 from 18:00 UTC (the script's date guard); it tries every 10 minutes from
+# 18:23 to 23:53 UTC, the first run that finishes switches this workflow off, and a run that finds the work done does nothing.
+# What it does: .github/morphy-0.2.6/step.mjs with PHASE=everyone (checks, the staging line out, the post, one DM).
+# By hand: Actions → "Morphy 0.2.6 to everyone" → Run workflow (dry is ticked: every check, nothing changed, nothing posted).
+# To stop it: Actions → this workflow → ⋯ → Disable workflow.
+name: Morphy 0.2.6 to everyone
+on:
+  schedule:
+    - cron: '23,33,43,53 18 15 12 *'
+    - cron: '3,13,23,33,43,53 19-23 15 12 *'
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Dry run: every check and read, nothing changed, nothing posted, no DM'
+        type: boolean
+        default: true
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: morphy-0.2.6-everyone
+  cancel-in-progress: false
+jobs:
+  everyone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Morphy 0.2.6 to everyone (the staging line out), then the post in #releases
+        run: node .github/morphy-0.2.6/step.mjs
+        env:
+          PHASE: everyone
+          POST: 'true'
+          GH_TOKEN: ${{ github.token }}
+          DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          DISCORD_DM_USER: ${{ secrets.DISCORD_DM_USER }}
+          DRY: ${{ github.event_name == 'workflow_dispatch' && inputs.dry && 'true' || 'false' }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.run_id }}
+          WORKFLOW: morphy-0.2.6-everyone.yml
